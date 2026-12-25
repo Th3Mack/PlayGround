@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111611">
+  <meta name="description" content="A little pocket-sized game for the love of spotting classic cars.">
+  <link rel="icon" href="data:,">
+  <title>Sidequest — Car Spotter's Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Sidequest home"><span class="brand-mark">S<span>Q</span></span><span class="brand-name">sidequest<span class="brand-sub">CAR SPOTTER'S CLUB</span></span></a>
+      <div class="side-label">YOUR FIELD KIT</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="spotter"><span class="nav-icon">◎</span><span>Viewfinder</span><span class="nav-key">01</span></button>
+        <button class="nav-item" data-view="collection"><span class="nav-icon">▤</span><span>My collection</span><span class="nav-count" id="navCount">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="club-card"><div class="club-sun">✳</div><p>THE LONG WAY<br>IS THE <i>right</i> way.</p><span>EST. SOMEWHERE ON A SUNDAY</span></div>
+        <div class="profile"><div class="avatar">JD</div><div><strong>Junior Driver</strong><small>AMATEUR SPOTTER</small></div><span class="profile-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <header class="topbar">
+        <div class="breadcrumb"><span>FIELD NOTES</span><b>/</b><strong id="topView">VIEWFINDER</strong></div>
+        <div class="top-actions"><span class="location-pill"><span class="live-dot"></span> <span id="locationName">Cotswold lanes</span></span><button class="sound-btn" id="soundBtn" aria-label="Toggle camera sound" title="Toggle camera sound">♫</button></div>
+      </header>
+      <section class="spotter-view" id="spotterView">
+        <div class="intro-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> SUNDAY, 10:42 AM <span class="eyebrow-sep">·</span> FIELD LOG 001</div><h1>Out for a <em>little</em> spot.</h1><p class="intro-copy">Take the long way. You never know what you'll find.</p></div><div class="score-tile"><span>YOUR SCORE</span><strong id="scoreValue">000</strong><i>PTS</i></div></div>
+        <div class="game-layout">
+          <section class="viewfinder-card" aria-label="Car spotting camera">
+            <div class="viewfinder-top"><span><span class="record-dot"></span> LIVE VIEW</span><span class="film-counter"><span id="photoCount">00</span> <i>/ ∞</i></span></div>
+            <div class="scene-wrap" id="sceneWrap">
+              <div class="scene" id="scene" aria-label="A classic car on a country road"></div>
+              <div class="vignette"></div>
+              <div class="viewfinder-frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="focus-box"></span><span class="frame-label">SQ · 35MM</span></div>
+              <div class="capture-flash" id="captureFlash"></div>
+              <div class="scene-caption"><span class="caption-pin">⌖</span><span id="sceneCaption">BIBURY · HIGH STREET</span><span class="caption-weather">☀ &nbsp; 16°</span></div>
+            </div>
+            <div class="camera-controls"><div class="camera-readout"><span class="readout-label">FOCUS</span><div class="focus-meter"><i></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i></div><span class="readout-value" id="focusReadout">AUTO</span></div><button class="shutter" id="shutterBtn" aria-label="Take a photo"><span class="shutter-inner"><span>✳</span></span><b>TAKE PHOTO</b></button><div class="camera-readout exposure"><span class="readout-label">EXPOSURE</span><div class="exposure-controls"><button id="exposureDown" aria-label="Lower exposure">−</button><span id="exposureValue">+0.0</span><button id="exposureUp" aria-label="Raise exposure">+</button></div></div></div>
+          </section>
+          <aside class="right-rail">
+            <div class="today-card"><div class="card-heading"><div><span class="eyebrow-small">TODAY'S LITTLE MISSION</span><h2>One for the<br><em>notebook.</em></h2></div><span class="mission-stamp">✳</span></div><div class="mission-rule"></div><p>Every car has a story. Find a classic, frame it just right, and add it to your collection.</p><div class="mission-progress"><div><span>YOUR FIELD NOTES</span><strong id="progressText">0 <i>/ 6</i></strong></div><div class="progress-track"><span id="progressFill"></span></div></div></div>
+            <div class="sighting-card"><div class="section-title"><span>ON THE RADAR</span><span class="radar-spark">✳</span></div><div id="targetPreview" class="target-preview"></div></div>
+            <div class="tip-card"><span class="tip-icon">✧</span><p><strong>A little tip</strong><br>Rare finds are worth more. Keep your eyes peeled for something special.</p></div>
+          </aside>
+        </div>
+        <div class="bottom-note"><span>✳</span> ALL PLATES ARE OBSCURED FOR PRIVACY <span class="note-dash">—</span> HAPPY SPOTTING</div>
+      </section>
+      <section class="collection-view hidden" id="collectionView">
+        <div class="collection-header"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL ARCHIVE</div><h1>The <em>collection.</em></h1><p class="intro-copy">Every little story you've brought home.</p></div><div class="collection-total"><strong id="collectionCount">0</strong><span>OF 6 SPOTTED</span></div></div>
+        <div class="collection-stats"><div><span>TOTAL POINTS</span><strong id="collectionPoints">000</strong></div><div><span>PHOTOS TAKEN</span><strong id="collectionPhotos">00</strong></div><div><span>RAREST FIND</span><strong id="rarestFind">—</strong></div></div>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
